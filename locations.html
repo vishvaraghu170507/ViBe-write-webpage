@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locations | ViBe write</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="locations">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html" class="active"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html"><span class="ico">💰</span>Budget</a>
+    </nav>
+    <div class="auth-actions">
+      <div class="project-selector" id="project-selector">
+        <button class="ghost" id="project-selector-btn">Select Project</button>
+        <div class="dropdown" id="project-dropdown"></div>
+      </div>
+      <button class="ghost" id="create-project-btn-global">+ New Project</button>
+      <button class="ghost" id="logout">Log Out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">Locations</p>
+        <h2><span class="heading-icon">📍</span>Scout and confirm</h2>
+        <p class="subhead">Track status, notes, and readiness across your shooting locations.</p>
+      </div>
+    </section>
+
+    <section id="locations" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Locations</p>
+          <h3>All spots</h3>
+        </div>
+        <button class="primary" id="add-location">Add Location</button>
+      </div>
+      <p class="muted">Click “Add Location” then fill status, name, description, and notes.</p>
+      <div class="location-grid" id="location-grid"></div>
+    </section>
+
+    <template id="location-card">
+      <article class="location-card">
+        <div class="status dot-amber" contenteditable="true">Pending</div>
+        <h4 contenteditable="true">New Location</h4>
+        <p class="muted" contenteditable="true">Short description</p>
+        <p class="mini-title">Notes</p>
+        <p contenteditable="true">Add notes here.</p>
+      </article>
+    </template>
+  </main>
+
+  <!-- Create Project Modal -->
+  <div id="create-project-modal-global" class="modal">
+    <div class="modal-content">
+      <button class="close" id="close-modal-global">×</button>
+      <h3>Create New Project</h3>
+      <form id="create-project-form-global" class="auth-form">
+        <label>
+          Project Name
+          <input type="text" id="project-name-input-global" placeholder="Enter project name" required />
+        </label>
+        <label>
+          Description (Optional)
+          <textarea id="project-desc-input-global" placeholder="Brief description of your project" rows="3"></textarea>
+        </label>
+        <button type="submit" class="primary full">Create Project</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

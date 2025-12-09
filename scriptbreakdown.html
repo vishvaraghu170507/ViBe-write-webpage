@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script Breakdown | ViBe write</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="scriptbreakdown">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html" class="active"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html"><span class="ico">💰</span>Budget</a>
+    </nav>
+    <div class="auth-actions">
+      <div class="project-selector" id="project-selector">
+        <button class="ghost" id="project-selector-btn">Select Project</button>
+        <div class="dropdown" id="project-dropdown"></div>
+      </div>
+      <button class="ghost" id="create-project-btn-global">+ New Project</button>
+      <button class="ghost" id="logout">Log Out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">Script Breakdown</p>
+        <h2><span class="heading-icon">🧭</span>Turn pages into production elements</h2>
+        <p class="subhead">Identify every prop, costume, location, cast need, and special requirement so scheduling and budgeting are accurate.</p>
+      </div>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Core Steps</p>
+            <h3>From read-through to breakdown sheets</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li>Read the script thoroughly to identify all elements.</li>
+          <li>Highlight props, costumes, vehicles, animals, stunts, and SFX.</li>
+          <li>Tag cast members and extras required in each scene.</li>
+          <li>Note all locations and their specific requirements.</li>
+          <li>Categorize items by department (props, wardrobe, set, lighting, sound, VFX).</li>
+          <li>Count quantities needed (extras, duplicate props, backups).</li>
+          <li>Estimate costs for rentals, purchases, or builds.</li>
+          <li>Determine how many shooting days each element requires.</li>
+          <li>Create breakdown sheets for each scene.</li>
+          <li>Consolidate sheets into the master budget and schedule.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Tips</p>
+            <h3>Make breakdowns actionable</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Color-code</strong> departments (props, wardrobe, SFX, VFX, stunts).</li>
+          <li><strong>Be specific</strong> on quantities and alternates (rain gear, doubles).</li>
+          <li><strong>Flag risks</strong>: animals, stunts, weather, night shoots.</li>
+          <li><strong>Link to schedule</strong>: mark scenes per day and company moves.</li>
+          <li><strong>Feed budgeting</strong>: note rental vs build vs buy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Breakdown → Budget</p>
+            <h3>Add elements with costs</h3>
+          </div>
+        </div>
+        <form id="breakdown-form" class="auth-form inline-form">
+          <label>Item / Element
+            <input type="text" id="bd-name" placeholder="e.g., Lead actor, Camera package, Location permit" required />
+          </label>
+          <label>Category
+            <select id="bd-category" required>
+              <option value="Cast">Cast (Above‑the‑line)</option>
+              <option value="Crew/Equipment">Crew / Equipment</option>
+              <option value="Locations">Locations</option>
+              <option value="Props/Wardrobe">Props / Wardrobe</option>
+              <option value="SFX/VFX/Stunts">SFX / VFX / Stunts</option>
+              <option value="Post">Post‑Production</option>
+              <option value="Marketing">Marketing & Distribution</option>
+              <option value="Overhead">Overhead / Insurance / Legal</option>
+              <option value="Contingency">Contingency</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Daily Cost (or flat)
+            <input type="number" id="bd-cost" placeholder="e.g., 500" min="0" step="0.01" required />
+          </label>
+          <label>Days / Qty
+            <input type="number" id="bd-days" placeholder="e.g., 3" min="1" step="1" value="1" required />
+          </label>
+          <button class="primary full" type="submit">Add to Breakdown</button>
+        </form>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Budget Rollup</p>
+            <h3>Totals by category</h3>
+          </div>
+        </div>
+        <div class="card-stack" id="breakdown-list"></div>
+        <div class="card">
+          <div class="card-row">
+            <p><strong>Total Budget</strong></p>
+            <p id="breakdown-total"><strong>$0</strong></p>
+          </div>
+          <p class="muted">Includes all items added above (Daily Cost × Days).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create Project Modal -->
+  <div id="create-project-modal-global" class="modal">
+    <div class="modal-content">
+      <button class="close" id="close-modal-global">×</button>
+      <h3>Create New Project</h3>
+      <form id="create-project-form-global" class="auth-form">
+        <label>
+          Project Name
+          <input type="text" id="project-name-input-global" placeholder="Enter project name" required />
+        </label>
+        <label>
+          Description (Optional)
+          <textarea id="project-desc-input-global" placeholder="Brief description of your project" rows="3"></textarea>
+        </label>
+        <button type="submit" class="primary full">Create Project</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

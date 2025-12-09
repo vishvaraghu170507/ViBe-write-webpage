@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script | ViBe write</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="script">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html" class="active"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html"><span class="ico">💰</span>Budget</a>
+    </nav>
+    <div class="auth-actions">
+      <div class="project-selector" id="project-selector">
+        <button class="ghost" id="project-selector-btn">Select Project</button>
+        <div class="dropdown" id="project-dropdown"></div>
+      </div>
+      <button class="ghost" id="theme-toggle" aria-label="Toggle theme">🌓</button>
+      <button class="ghost" id="logout">Log Out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">Script</p>
+        <h2><span class="heading-icon">📝</span>Draft in screenplay format</h2>
+        <p class="subhead">Import, edit, export, and use quick inserts for sluglines, parentheticals, and transitions.</p>
+      </div>
+    </section>
+
+    <section id="projects-section" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Projects</p>
+          <h3>Manage Your Scripts</h3>
+        </div>
+        <button class="primary" id="create-project-btn">+ Create Project</button>
+      </div>
+      <div id="projects-list" class="projects-grid"></div>
+    </section>
+
+    <section id="script" class="panel split-layout" style="display: none;">
+      <div class="panel-column">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Script</p>
+            <h3 id="project-title">Writer's workspace</h3>
+          </div>
+          <div class="panel-actions">
+            <button class="ghost" id="back-to-projects">← Back to Projects</button>
+            <button class="ghost" id="import-script">Import</button>
+            <button class="primary" id="export-txt">Export TXT</button>
+            <button class="ghost" id="export-doc">Export DOCX</button>
+            <button class="ghost" id="export-pdf">Export PDF</button>
+            <input type="file" id="script-file" accept=".txt,.fdx,.doc,.docx,.pdf" hidden />
+            <button class="ghost" id="fullpage-toggle">Full Page</button>
+          </div>
+        </div>
+        <div class="script-page-controls">
+          <div class="page-meta">
+            <span class="tag">A4 layout</span>
+            <span class="page-count">Page <span data-page-number>1</span></span>
+          </div>
+          <div class="page-actions">
+            <span class="muted">Automation: Slugline, Action, Character, Parenthetical, Dialogue, Transition, FADE OUT.</span>
+          </div>
+        </div>
+        <div class="script-page-shell" id="script-page-shell">
+          <div class="script-page-paper">
+            <textarea id="script-editor" class="paper-editor" spellcheck="false" placeholder="INT. OFFICE - DAY&#10;We open on..."></textarea>
+            <div class="page-number-badge">Page <span data-page-number>1</span></div>
+          </div>
+        </div>
+        <div class="script-toolbar">
+          <button data-format="slugline">Slugline</button>
+          <button data-format="action">Action</button>
+          <button data-format="character">Character</button>
+          <button data-format="parenthetical">Parenthetical</button>
+          <button data-format="dialogue">Dialogue</button>
+          <button data-format="transition">Transition</button>
+          <button data-format="ending">FADE OUT.</button>
+        </div>
+      </div>
+      <div class="panel-column skinny">
+        <div class="format-card">
+          <h4>Structure</h4>
+          <ul class="muted list-tight">
+            <li><strong>Slugline:</strong> INT./EXT. LOCATION - TIME</li>
+            <li><strong>Action:</strong> Present tense, visual.</li>
+            <li><strong>Character:</strong> Uppercase, centered.</li>
+            <li><strong>Parenthetical:</strong> Brief delivery note.</li>
+            <li><strong>Dialogue:</strong> Keep concise.</li>
+            <li><strong>Transitions:</strong> CUT TO:, FADE OUT.</li>
+          </ul>
+        </div>
+        <div class="format-card">
+          <h4>Sample Beats</h4>
+          <div class="mini-sample">
+            <p><strong>INT. LOFT - NIGHT</strong></p>
+            <p>Rain lashes the windows. Mia flips pages on a tablet.</p>
+            <p><strong>MIA</strong><br>(whisper)<br>We need a new third act.</p>
+            <p><strong>JAY</strong><br>Then we start here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create Project Modal -->
+  <div id="create-project-modal" class="modal">
+    <div class="modal-content">
+      <button class="close" id="close-modal">×</button>
+      <h3>Create New Project</h3>
+      <form id="create-project-form" class="auth-form">
+        <label>
+          Project Name
+          <input type="text" id="project-name-input" placeholder="Enter project name" required />
+        </label>
+        <label>
+          Description (Optional)
+          <textarea id="project-desc-input" placeholder="Brief description of your script" rows="3"></textarea>
+        </label>
+        <button type="submit" class="primary full">Create Project</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

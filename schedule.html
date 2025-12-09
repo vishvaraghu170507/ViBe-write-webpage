@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule | ViBe write</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="schedule">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html" class="active"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html"><span class="ico">💰</span>Budget</a>
+    </nav>
+    <div class="auth-actions">
+      <div class="project-selector" id="project-selector">
+        <button class="ghost" id="project-selector-btn">Select Project</button>
+        <div class="dropdown" id="project-dropdown"></div>
+      </div>
+      <button class="ghost" id="create-project-btn-global">+ New Project</button>
+      <button class="ghost" id="logout">Log Out</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav-close" id="mobile-nav-close">×</button>
+    <div class="mobile-nav-links">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html" class="active"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html"><span class="ico">💰</span>Budget</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">Schedule</p>
+        <h2><span class="heading-icon">📅</span>Scene breakdown & shooting days</h2>
+        <p class="subhead">Plan call times, locations, and notes across your shooting days.</p>
+      </div>
+      <div class="hero-card">
+        <p class="mini-title">Tip</p>
+        <ul>
+          <li>Use inline cells for quick edits.</li>
+          <li>Add rows for new scenes.</li>
+          <li>Remove rows with ✕ when done.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="schedule" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Schedule</p>
+          <h3>Day-by-day plan</h3>
+        </div>
+        <button class="primary" id="add-schedule">Add Row</button>
+      </div>
+      <div class="table-wrap">
+        <table id="schedule-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Scene</th>
+              <th>Pages</th>
+              <th>Location</th>
+              <th>Call Time</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td contenteditable="true">1</td>
+              <td contenteditable="true">INT. OFFICE - DAY</td>
+              <td contenteditable="true">3/8</td>
+              <td contenteditable="true">Downtown Loft</td>
+              <td contenteditable="true">07:30</td>
+              <td contenteditable="true">Need quiet hours</td>
+              <td><button class="icon danger remove-row">✕</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <template id="schedule-row">
+    <tr>
+      <td contenteditable="true">2</td>
+      <td contenteditable="true">EXT. STREET - NIGHT</td>
+      <td contenteditable="true">1/2</td>
+      <td contenteditable="true">Backlot</td>
+      <td contenteditable="true">18:00</td>
+      <td contenteditable="true">Rain cover?</td>
+      <td><button class="icon danger remove-row">✕</button></td>
+    </tr>
+  </template>
+
+  <!-- Create Project Modal -->
+  <div id="create-project-modal-global" class="modal">
+    <div class="modal-content">
+      <button class="close" id="close-modal-global">×</button>
+      <h3>Create New Project</h3>
+      <form id="create-project-form-global" class="auth-form">
+        <label>
+          Project Name
+          <input type="text" id="project-name-input-global" placeholder="Enter project name" required />
+        </label>
+        <label>
+          Description (Optional)
+          <textarea id="project-desc-input-global" placeholder="Brief description of your project" rows="3"></textarea>
+        </label>
+        <button type="submit" class="primary full">Create Project</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

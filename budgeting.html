@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budgeting | ViBe write</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="budgeting">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html" class="active"><span class="ico">💰</span>Budget</a>
+    </nav>
+    <div class="auth-actions">
+      <div class="project-selector" id="project-selector">
+        <button class="ghost" id="project-selector-btn">Select Project</button>
+        <div class="dropdown" id="project-dropdown"></div>
+      </div>
+      <button class="ghost" id="create-project-btn-global">+ New Project</button>
+      <button class="ghost" id="logout">Log Out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">Budgeting</p>
+        <h2><span class="heading-icon">💰</span>Plan costs from breakdown to delivery</h2>
+        <p class="subhead">Use your breakdown and schedule to roll up accurate above- and below-the-line budgets with contingency and overhead.</p>
+      </div>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Flow</p>
+            <h3>Budget calculation steps</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Script Breakdown</strong> → Identify all elements (props, cast, locations, effects).</li>
+          <li><strong>Scheduling</strong> → Estimate shooting days and crew requirements.</li>
+          <li><strong>Above‑the‑Line</strong> → Director, producers, writers, lead actors.</li>
+          <li><strong>Below‑the‑Line</strong> → Crew salaries, equipment, sets, costumes.</li>
+          <li><strong>Production Expenses</strong> → Locations, travel, lodging, catering, stunts.</li>
+          <li><strong>Post‑Production</strong> → Editing, sound, VFX, color grading, music.</li>
+          <li><strong>Marketing & Distribution</strong> → Trailers, PR, advertising, festival submissions.</li>
+          <li><strong>Contingency</strong> → 10–15% reserved for unexpected costs.</li>
+          <li><strong>Overheads</strong> → Insurance, legal, admin, financing charges.</li>
+          <li><strong>Final Budget</strong> → Sum of all categories + contingency + overhead.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Tips</p>
+            <h3>Keep budgets production-ready</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li>Use breakdown counts to drive quantities (extras, duplicate props).</li>
+          <li>Align schedule days with daily crew/equipment costs.</li>
+          <li>Separate rentals vs purchases vs builds for transparency.</li>
+          <li>Track tax incentives and permits inside production expenses.</li>
+          <li>Always add contingency (10–15%) and overhead before locking.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create Project Modal -->
+  <div id="create-project-modal-global" class="modal">
+    <div class="modal-content">
+      <button class="close" id="close-modal-global">×</button>
+      <h3>Create New Project</h3>
+      <form id="create-project-form-global" class="auth-form">
+        <label>
+          Project Name
+          <input type="text" id="project-name-input-global" placeholder="Enter project name" required />
+        </label>
+        <label>
+          Description (Optional)
+          <textarea id="project-desc-input-global" placeholder="Brief description of your project" rows="3"></textarea>
+        </label>
+        <button type="submit" class="primary full">Create Project</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

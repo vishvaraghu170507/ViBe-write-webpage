@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | ViBe write</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+    </nav>
+    <div class="auth-actions">
+      <a class="ghost" href="login.html">Log In</a>
+      <a class="primary" href="signup.html">Sign Up</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Welcome</p>
+        <h2>Script & Screenplay Guide</h2>
+        <p class="subhead">Understand the anatomy of a screenplay and learn how to draft industry-standard pages that production can use immediately.</p>
+        <div class="cta-row">
+          <a class="primary" href="login.html">Start Writing</a>
+          <a class="ghost" href="signup.html">Create Account</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="mini-title">At a glance</p>
+        <ul>
+          <li><strong>Format:</strong> Slugline, Action, Character, Parenthetical, Dialogue, Transition</li>
+          <li><strong>Goal:</strong> Clear, visual, shoot-ready pages</li>
+          <li><strong>Pace:</strong> ~1 page ≈ 1 minute</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">What is a Script?</p>
+            <h3>Blueprint for story + production</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Purpose:</strong> Communicate story, visuals, and sound in a producible form.</li>
+          <li><strong>Audience:</strong> Directors, producers, crew, cast—everyone relies on clarity.</li>
+          <li><strong>Economy:</strong> Short action blocks and concise dialogue keep pages readable.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Screenplay Structure</p>
+            <h3>Standard page anatomy</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Slugline:</strong> INT./EXT. LOCATION - TIME (all caps, left-aligned)</li>
+          <li><strong>Action:</strong> Present tense, visual description, left-aligned</li>
+          <li><strong>Character:</strong> Name centered, uppercase</li>
+          <li><strong>Parenthetical:</strong> Centered, brief note under name</li>
+          <li><strong>Dialogue:</strong> Centered beneath name/parenthetical</li>
+          <li><strong>Transition:</strong> Flush right (e.g., CUT TO:, FADE OUT.)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">How to Write</p>
+            <h3>Step-by-step workflow</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Outline first:</strong> Beats, acts, or scenes before pages.</li>
+          <li><strong>Slugline every scene:</strong> Keep consistent naming for locations.</li>
+          <li><strong>Visual action:</strong> Only what the camera sees/hears.</li>
+          <li><strong>Voice brevity:</strong> Dialogue that moves story/character.</li>
+          <li><strong>Revise for production:</strong> Remove ambiguity; mark transitions only when needed.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Sample Page</p>
+            <h3>Copy/paste into the editor</h3>
+          </div>
+        </div>
+        <div class="card mini-sample">
+          <p><strong>INT. COFFEE SHOP - DAY</strong></p>
+          <p>Alex bursts in, drenched. Jamie looks up from a laptop.</p>
+          <p><strong>ALEX</strong><br>(catching breath)<br>Sorry I’m late. Let’s lock the draft.</p>
+          <p><strong>JAMIE</strong><br>Sluglines, trims, then we export.</p>
+          <p style="text-align:right;"><strong>CUT TO:</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">StudioBinder-Inspired Dashboard</p>
+          <h3>After login you can</h3>
+        </div>
+      </div>
+      <div class="location-grid">
+        <article class="location-card">
+          <div class="status dot-green">Script</div>
+          <h4>Write & Export</h4>
+          <p class="muted">Format-aligned inserts, TXT/DOCX/PDF export.</p>
+        </article>
+        <article class="location-card">
+          <div class="status dot-amber">Schedule</div>
+          <h4>Breakdown</h4>
+          <p class="muted">Scenes, call times, and location mapping.</p>
+        </article>
+        <article class="location-card">
+          <div class="status dot-green">Call Sheet</div>
+          <h4>Cast & Crew</h4>
+          <p class="muted">Roles, contacts, arrivals—add as you go.</p>
+        </article>
+        <article class="location-card">
+          <div class="status dot-amber">Locations</div>
+          <h4>Scouting</h4>
+          <p class="muted">Status, notes, readiness for each spot.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

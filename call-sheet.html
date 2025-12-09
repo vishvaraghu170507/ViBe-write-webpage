@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call Sheet | ViBe write</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="call-sheet">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html" class="active"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html"><span class="ico">💰</span>Budget</a>
+    </nav>
+    <div class="auth-actions">
+      <div class="project-selector" id="project-selector">
+        <button class="ghost" id="project-selector-btn">Select Project</button>
+        <div class="dropdown" id="project-dropdown"></div>
+      </div>
+      <button class="ghost" id="create-project-btn-global">+ New Project</button>
+      <button class="ghost" id="logout">Log Out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero compact">
+      <div>
+        <p class="eyebrow">Call Sheet</p>
+        <h2><span class="heading-icon">📄</span>Cast & crew essentials</h2>
+        <p class="subhead">Track arrival times, contacts, and day-of tasks.</p>
+      </div>
+    </section>
+
+    <section id="call-sheet" class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Call Sheet</p>
+            <h3>People</h3>
+          </div>
+        </div>
+        <p class="muted">Click “Add Person” then edit Role, Name, call time, and contact.</p>
+        <div class="card-stack" id="call-list"></div>
+        <button class="ghost full" id="add-call">Add Person</button>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Day Plan</p>
+            <h3>Key logistics</h3>
+          </div>
+        </div>
+        <p class="muted">Use “Add Item” to outline tasks or reminders.</p>
+        <ul class="checklist" id="day-plan"></ul>
+        <button class="ghost full" id="add-plan">Add Item</button>
+      </div>
+    </section>
+
+    <template id="call-card">
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <p class="mini-title" contenteditable="true">Role</p>
+            <p contenteditable="true">Name</p>
+          </div>
+          <p class="tag warn" contenteditable="true">On set 08:00</p>
+        </div>
+        <p class="muted" contenteditable="true">Contact details</p>
+      </div>
+    </template>
+
+    <template id="plan-item">
+      <li contenteditable="true">New task</li>
+    </template>
+  </main>
+
+  <!-- Create Project Modal -->
+  <div id="create-project-modal-global" class="modal">
+    <div class="modal-content">
+      <button class="close" id="close-modal-global">×</button>
+      <h3>Create New Project</h3>
+      <form id="create-project-form-global" class="auth-form">
+        <label>
+          Project Name
+          <input type="text" id="project-name-input-global" placeholder="Enter project name" required />
+        </label>
+        <label>
+          Description (Optional)
+          <textarea id="project-desc-input-global" placeholder="Brief description of your project" rows="3"></textarea>
+        </label>
+        <button type="submit" class="primary full">Create Project</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

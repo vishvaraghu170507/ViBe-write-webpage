@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-Production Workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="landing">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>ViBe write</h1>
+    </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="main-nav">
+      <a href="home.html"><span class="ico">🏠</span>Home</a>
+      <a href="script.html"><span class="ico">📝</span>Script</a>
+      <a href="schedule.html"><span class="ico">📅</span>Schedule</a>
+      <a href="call-sheet.html"><span class="ico">📄</span>Call Sheet</a>
+      <a href="locations.html"><span class="ico">📍</span>Locations</a>
+      <a href="scriptbreakdown.html"><span class="ico">🧭</span>Breakdown</a>
+      <a href="casting.html"><span class="ico">🎭</span>Casting</a>
+      <a href="budgeting.html"><span class="ico">💰</span>Budget</a>
+    </nav>
+    <div class="auth-actions">
+      <button class="ghost" id="theme-toggle" aria-label="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Script Writing 101</p>
+        <h2>Standard screenplay format — quick primer</h2>
+        <p class="subhead">Screenplays use sluglines, action, character, parentheticals, and dialogue. Keep it lean and clear so production can move fast.</p>
+        <div class="cta-row">
+          <a class="primary" href="login.html">Get Started</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="mini-title">Example</p>
+        <ul>
+          <li><strong>Slugline:</strong> INT. COFFEE SHOP - DAY</li>
+          <li><strong>Action:</strong> Alex rushes in, drenched from the rain.</li>
+          <li><strong>Character:</strong> ALEX</li>
+          <li><strong>Parenthetical:</strong> (catching breath)</li>
+          <li><strong>Dialogue:</strong> “Sorry I’m late. Where do we start?”</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Format Cheatsheet</p>
+          <h3>Core elements you’ll use</h3>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li><strong>Sluglines</strong> (scene headings): INT./EXT. LOCATION - TIME</li>
+        <li><strong>Action lines</strong>: Present tense, what we see/hear.</li>
+        <li><strong>Character names</strong>: Centered, uppercase before dialogue.</li>
+        <li><strong>Parentheticals</strong>: Brief delivery notes, sparingly.</li>
+        <li><strong>Dialogue</strong>: Concise, readable, avoid long blocks.</li>
+        <li><strong>Transitions</strong> (optional): CUT TO:, FADE OUT.</li>
+      </ul>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Production-Ready Script</p>
+            <h3>What makes a script easy to shoot</h3>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Clarity</strong>: Write only what the camera can see/hear; skip novels.</li>
+          <li><strong>Brevity</strong>: Aim for ~1 page = 1 minute of screen time.</li>
+          <li><strong>Consistency</strong>: Uniform sluglines, character names, and spacing.</li>
+          <li><strong>White space</strong>: Short action and dialogue blocks improve readability.</li>
+          <li><strong>Scene intent</strong>: Each scene should change something (goal, obstacle, reveal).</li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Sample Scene</p>
+            <h3>Drop this into your editor</h3>
+          </div>
+        </div>
+        <div class="card">
+          <p><strong>INT. COFFEE SHOP - DAY</strong></p>
+          <p>Alex bursts in, shaking off rain. Jamie looks up from a laptop.</p>
+          <p><strong>ALEX</strong><br>(catching breath)<br>Sorry. The bus—</p>
+          <p><strong>JAMIE</strong><br>Draft’s open. Let’s finish the rewrite.</p>
+          <p><strong>ALEX</strong><br>Change the ending. It has to hurt more.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Dashboard (StudioBinder-inspired)</p>
+          <h3>What you’ll find after login</h3>
+        </div>
+      </div>
+      <div class="location-grid">
+        <article class="location-card">
+          <div class="status dot-green">Script</div>
+          <h4>Draft & export</h4>
+          <p class="muted">Import text, add quick inserts, and export your draft.</p>
+        </article>
+        <article class="location-card">
+          <div class="status dot-amber">Schedule</div>
+          <h4>Scenes & days</h4>
+          <p class="muted">Break down scenes, call times, and locations per day.</p>
+        </article>
+        <article class="location-card">
+          <div class="status dot-green">Call Sheet</div>
+          <h4>Cast & crew</h4>
+          <p class="muted">Add roles, contact info, and on-set times.</p>
+        </article>
+        <article class="location-card">
+          <div class="status dot-amber">Locations</div>
+          <h4>Scouting</h4>
+          <p class="muted">Track status, notes, and readiness for each spot.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
